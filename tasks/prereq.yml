@@ -36,7 +36,7 @@
     state: present
     reload: true
   when:
-   - ansible_env.CI is not defined
+   - ansible_facts["env"].CI is not defined
   become: true
 
 - name: Activate bridge-nf-call-ip6tables
@@ -48,7 +48,7 @@
     reload: true
   become: true
   when:
-   - ansible_env.CI is not defined
+   - ansible_facts["env"].CI is not defined
 
 - name: Activate bridge-nf-call-arptables
   ansible.posix.sysctl:
@@ -59,7 +59,7 @@
     reload: true
   become: true
   when:
-   - ansible_env.CI is not defined
+   - ansible_facts["env"].CI is not defined
 
 - name: Increase conntrack max
   ansible.posix.sysctl:

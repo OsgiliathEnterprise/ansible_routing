@@ -41,6 +41,8 @@ provisioner:
   config_options:
     defaults:
       remote_tmp: /var/tmp/ansible-remote
+    ssh_connection:
+      pipelining: true
 verifier:
   name: testinfra
   env:
