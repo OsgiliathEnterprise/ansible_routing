@@ -37,3 +37,9 @@ def test_port_is_opened(host):
         | grep -c yes"""
         cmd = host.run(command)
     assert '1' in cmd.stdout
+
+
+def test_firewalld_backend_iptables(host):
+    with host.sudo():
+        f = host.file('/etc/firewalld/firewalld.conf')
+        assert f.contains('^FirewallBackend=iptables$')

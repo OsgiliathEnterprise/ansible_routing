@@ -9,9 +9,28 @@
     - firewalld
   become: "{{ firewalld_become }}"
 
+# See https://github.com/firewalld/firewalld/issues/1236
+- name: Install | Set firewalld to rely on iptables
+  ansible.builtin.replace:
+    path: /etc/firewalld/firewalld.conf
+    regexp: '^FirewallBackend=nftables'
+    replace: 'FirewallBackend=iptables'
+  become: "{{ firewalld_become }}"
+  when: >-
+    (firewalld_zones | default([])
+     | selectattr('port_forward_rules', 'defined')
+     | map(attribute='port_forward_rules')
+     | select
+     | flatten
+     | length) > 0
+  notify: ansible-routing | restart | restart-firewall
+
 - name: Install | enable and start firewalld
   ansible.builtin.service:
     name: firewalld
     state: started
     enabled: true
   become: "{{ firewalld_become }}"
+
+- name: Install | Flush handlers to apply firewalld backend change
+  ansible.builtin.meta: flush_handlers
