@@ -1,0 +1,18 @@
+= Table of Contents — Firewall & Routing
+:description: Complete Diataxis index for the tcharl.ansible_routing Antora documentation fragment.
+
+[.lead]
+Browse all documentation articles for `tcharl.ansible_routing` organized by **Why**, **What**, and **How**.
+
+== Why — Value & Rationale
+
+* **Explanation:** xref:why/explanation/declarative-zone-isolation.adoc[Declarative Zone Isolation & Lifecycle Ordering]
+
+== What — Architecture
+
+* **Explanation:** xref:what/explanation/firewalld-masquerade-architecture.adoc[Firewalld Zones, Bridge Netfilter & Forwarding Architecture]
+
+== How — Operations & Reference
+
+* **How-To Guide:** xref:how/how-to/configure-zones-and-forwarding-user.adoc[Configure Firewall Zones & Port Forwarding]
+* **Reference:** xref:how/reference/role-variables.adoc[Role Variables Reference]

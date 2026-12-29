@@ -1,0 +1,14 @@
+= Firewalld Zones, Bridge Netfilter & Forwarding Architecture
+:description: How tcharl.ansible_routing reconciles firewalld zones, NIC detach/attach, masquerading, and conditional br_netfilter rich forwarding rules.
+
+[.lead]
+From a single `firewalld_zones` list, `tcharl.ansible_routing` reconciles zones, interface bindings, allowed ports/services/sources, and conditional kernel bridge netfilter hooks.
+
+image::architecture.svg[tcharl.ansible_routing runtime architecture]
+
+== Reconciliation Mechanics
+
+* **Zone activation:** Creates and activates named zones (`public`, `internal`, `trusted`, `docker`, `kube-firewall`, etc.) in both permanent and immediate runtime state.
+* **Interface binding (`nics`):** Detaches an interface from `public` before binding it to a non-public target zone so `firewalld` never fails on duplicate zone ownership.
+* **Service, port, and source whitelisting:** Applies `enabled_services`, `enabled_ports` (`port` + `protocol`), and `enabled_sources` (trusted IPs or CIDRs).
+* **Conditional bridge netfilter & backend selection:** Only when `port_forward_rules` are declared does the role load `br_netfilter` (`net.bridge.bridge-nf-call-iptables=1`) and switch `FirewallBackend=iptables` if needed for cross-host rich DNAT rules, keeping standard nftables hosts untouched.

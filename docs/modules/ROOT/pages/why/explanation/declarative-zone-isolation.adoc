@@ -1,0 +1,11 @@
+= Declarative Zone Isolation & Lifecycle Ordering
+:description: Why Osgiliath centralizes host packet filtering and NAT masquerading in tcharl.ansible_routing after SSH brute-force hardening.
+
+[.lead]
+Every host in Osgiliath — from the libvirt hypervisor bridge to Kubernetes workers and the `rpi3` ingress proxy — participates in distinct trust zones. `tcharl.ansible_routing` provides one uniform `firewalld_zones` abstraction across all of them.
+
+== Why Not Manual `firewall-cmd` Calls?
+
+* **Runtime + permanent drift prevention:** Applying rules only to runtime loses them on reboot; applying only `--permanent` leaves the running host out of sync. `tcharl.ansible_routing` reconciles both states idempotently.
+* **Composable across higher-level roles:** Higher-level roles (`tcharl.ansible_securehost`, `tcharl.ansible_orchestration`, `tcharl.reverse_proxy`) reuse `tcharl.ansible_routing` to open FreeIPA, Calico/kubelet, and HTTPS ports without duplicating firewall task logic.
+* **Safe execution order:** Running right after `tcharl.fail2ban` guarantees that any host interface bound to `public` or forwarding traffic already rejects password-based SSH attempts.

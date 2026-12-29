@@ -1,0 +1,71 @@
+= Configure Firewall Zones & Port Forwarding
+:page-persona: user
+:description: How to configure firewalld zones, masquerading, allowed ports/services/sources, and TCP/UDP port forwarding rules with tcharl.ansible_routing.
+:keywords: ansible firewalld zones, firewalld port forwarding, firewalld masquerade, tcharl.ansible_routing
+
+[.lead]
+This guide shows how to declare `firewalld` zones, open services or ports, trust internal source subnets, and forward TCP/UDP ports between machines using `tcharl.ansible_routing`.
+
+== Prerequisites
+
+* `firewalld` is managed on the target host group in `ansible/inventories/provision-vms/` or `ansible/inventories/configure-vms/`.
+
+== Steps
+
+=== 1. Declare `firewalld_zones` in `group_vars`
+
+Edit the target group's `vars.yml` (for example `ansible/inventories/configure-vms/group_vars/reverse_proxy/vars.yml`):
+
+[source,yaml]
+----
+firewalld_zones:
+  - name: public
+    masquerade: true
+    nics:
+      - end0
+    enabled_services:
+      - service: https
+      - service: http
+    enabled_ports:
+      - port: 9443
+        protocol: tcp
+    port_forward_rules:
+      - port_forward_rule: forwarding-to-backend
+        family: "ipv4"
+        from_port: 9443
+        protocol: "tcp"
+        to_host: "backend.<domain>"
+        to_port: 443
+----
+
+To allow all traffic from a trusted host or internal subnet (such as the FreeIPA server or Kubernetes pod/node subnet), declare `enabled_sources`:
+
+[source,yaml]
+----
+firewalld_zones:
+  - name: trusted
+    enabled_sources:
+      - source: "192.168.1.133"
+----
+
+=== 2. Apply the Routing Rules
+
+Run the configuration playbook from `ansible/`:
+
+[source,bash]
+----
+ansible-playbook -i inventories/configure-vms osgiliath-configure.yml --vault-password-file .vault_pass.txt -K
+----
+
+== Verification
+
+On the target machine, inspect active zones, bound interfaces, masquerading, and rich/forward rules:
+
+[source,bash]
+----
+sudo firewall-cmd --get-active-zones
+sudo firewall-cmd --zone=public --list-all
+sudo firewall-cmd --permanent --zone=public --list-all
+----
+
+Confirm that your expected NICs, `masquerade: yes`, allowed services/ports, and `forward-ports` / `rich rules` appear in both runtime and `--permanent` configuration.

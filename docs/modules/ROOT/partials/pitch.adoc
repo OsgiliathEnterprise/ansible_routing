@@ -1,0 +1,1 @@
+**Declaratively reconciles `firewalld` zones, NIC bindings, IP masquerading, trusted CIDR sources, and TCP/UDP port-forwarding rules (`tcharl.ansible_routing`)** across bare-metal bridges and fleet VMs *after* `fail2ban` locks down SSH — enabling zero-drift host segmentation and NAT routing from a single `firewalld_zones` list.

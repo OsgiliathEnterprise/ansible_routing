@@ -1,0 +1,16 @@
+= Role Variables Reference (`tcharl.ansible_routing`)
+:description: Default configuration variables for tcharl.ansible_routing extracted from defaults/main.yml.
+
+[.lead]
+Top-level default variables defined in `ansible/roles/tcharl.ansible_routing/defaults/main.yml`, alongside the `firewalld_zones` list supplied via inventory `group_vars`.
+
+// BEGIN AUTO-GENERATED: variables:tcharl.ansible_routing -- do not edit between markers
+[cols="2,2,3",options="header"]
+|===
+|Variable |Default |Comment
+
+|`firewalld_become` |`true` |-
+|`standalone_role` |`True` |-
+|`firewalld_default_zone` |`public` |-
+|===
+// END AUTO-GENERATED

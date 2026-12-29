@@ -1,0 +1,9 @@
+* xref:index.adoc[Overview (Why · What · How)]
+* xref:toc.adoc[Table of Contents]
+* Why
+** xref:why/explanation/declarative-zone-isolation.adoc[Declarative Zone Isolation & Ordering]
+* What
+** xref:what/explanation/firewalld-masquerade-architecture.adoc[Firewalld Zones & Port-Forwarding Architecture]
+* How
+** xref:how/how-to/configure-zones-and-forwarding-user.adoc[Configure Zones & Port Forwarding]
+** xref:how/reference/role-variables.adoc[Role Variables Reference]

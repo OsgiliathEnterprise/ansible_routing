@@ -1,0 +1,11 @@
+name: routing
+title: Firewall & Routing
+version: ~
+nav:
+  - modules/ROOT/nav.adoc
+asciidoc:
+  attributes:
+    page-story-phase: provision
+    page-story-order: '13'
+    page-story-step: '1.4'
+    page-role-name: tcharl.ansible_routing
