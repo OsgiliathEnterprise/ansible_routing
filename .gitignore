@@ -1,4 +1,10 @@
-.idea
+.idea/*
+!.idea/.gitignore
+!.idea/misc.xml
+!.idea/modules.xml
+!.idea/*.iml
+!.idea/pyProjectModel.xml
+!.idea/vcs.xml
 .ansible
 **/__pychache__
 .cache
@@ -6,4 +12,5 @@
 .tox
 build
 dist
+.venv
 molecule/default/tests/__pycache__
