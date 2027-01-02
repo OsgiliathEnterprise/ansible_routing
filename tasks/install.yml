@@ -16,13 +16,7 @@
     regexp: '^FirewallBackend=nftables'
     replace: 'FirewallBackend=iptables'
   become: "{{ firewalld_become }}"
-  when: >-
-    (firewalld_zones | default([])
-     | selectattr('port_forward_rules', 'defined')
-     | map(attribute='port_forward_rules')
-     | select
-     | flatten
-     | length) > 0
+  when: routing_has_rich_rules | bool
   notify: ansible-routing | restart | restart-firewall
 
 - name: Install | enable and start firewalld

@@ -1,0 +1,79 @@
+---
+
+- name: Prereq | Activate nf_conntrack kernel module
+  community.general.modprobe:
+    name: nf_conntrack
+    state: present
+    persistent: present
+  become: true
+
+- name: Prereq | Permanently allow ipv4 traffic forwarding on host nic
+  ansible.posix.sysctl:
+    name: net.ipv4.ip_forward
+    value: '1'
+    sysctl_set: true
+    state: present
+    reload: true
+  become: true
+
+- name: Prereq | Permanently disable ipv6 traffic forwarding on host nic
+  ansible.posix.sysctl:
+    name: net.ipv6.conf.all.forwarding
+    value: '0'
+    sysctl_set: true
+    state: present
+    reload: true
+  become: true
+
+- name: Prereq | Increase conntrack max
+  ansible.posix.sysctl:
+    name: net.netfilter.nf_conntrack_max
+    value: '1000000'
+    sysctl_set: true
+    state: present
+    reload: true
+  become: true
+
+- name: Prereq | Configure bridge netfilter when firewalld rich rules are selected
+  when:
+    - routing_has_rich_rules | bool
+  block:
+    - name: Prereq | Activate br_netfilter kernel module
+      community.general.modprobe:
+        name: br_netfilter
+        state: present
+        persistent: present
+      become: true
+
+    - name: Prereq | Activate bridge-nf-call-iptables
+      ansible.posix.sysctl:
+        name: net.bridge.bridge-nf-call-iptables
+        value: '1'
+        sysctl_set: true
+        state: present
+        reload: true
+      when:
+        - ansible_facts["env"].CI is not defined
+      become: true
+
+    - name: Prereq | Activate bridge-nf-call-ip6tables
+      ansible.posix.sysctl:
+        name: net.bridge.bridge-nf-call-ip6tables
+        value: '1'
+        sysctl_set: true
+        state: present
+        reload: true
+      when:
+        - ansible_facts["env"].CI is not defined
+      become: true
+
+    - name: Prereq | Set bridge-nf-call-arptables
+      ansible.posix.sysctl:
+        name: net.bridge.bridge-nf-call-arptables
+        value: '0'
+        sysctl_set: true
+        state: present
+        reload: true
+      when:
+        - ansible_facts["env"].CI is not defined
+      become: true

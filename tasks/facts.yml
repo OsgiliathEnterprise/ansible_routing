@@ -1,0 +1,20 @@
+---
+
+- name: Facts | Determine whether firewalld rich rules are configured
+  ansible.builtin.set_fact:
+    routing_has_rich_rules: >-
+      {{
+        ((firewalld_zones | default([])
+          | selectattr('port_forward_rules', 'defined')
+          | map(attribute='port_forward_rules')
+          | select
+          | flatten
+          | length) > 0)
+        or
+        ((firewalld_zones | default([])
+          | selectattr('rich_rules', 'defined')
+          | map(attribute='rich_rules')
+          | select
+          | flatten
+          | length) > 0)
+      }}

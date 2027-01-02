@@ -2,3 +2,5 @@
 collections:
   - name: git+https://github.com/ansible-collections/ansible.posix.git
     version: 2.2.2
+  - name: git+https://github.com/ansible-collections/community.general.git
+    version: 14.1.0
